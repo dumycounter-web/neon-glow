@@ -1,0 +1,258 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&display=swap');
+
+:root {
+    --bg-color: #050208;
+    --glass-bg: rgba(15, 5, 26, 0.7);
+    --neon-cyan: #00ffff;
+    --neon-magenta: #ff00ff;
+    --text-color: #e0e0e0;
+    --text-dim: #a0a0a0;
+    --border-glow: rgba(0, 255, 255, 0.3);
+    --font-main: 'JetBrains Mono', monospace;
+}
+
+body {
+    background-color: var(--bg-color) !important;
+    background-image: radial-gradient(circle at 50% 50%, #1a0a2e 0%, #050208 100%) !important;
+    color: var(--text-color) !important;
+    font-family: var(--font-main) !important;
+    font-weight: 300;
+}
+
+/* Glassmorphism Panels */
+#sidebar, .modal-content, .panel, .well, .alert-notification, .table-container {
+    background: var(--glass-bg) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8) !important;
+}
+
+/* Neon Glow Accents */
+.btn-success, .formbutton-success {
+    background: transparent !important;
+    border: 1px solid var(--neon-cyan) !important;
+    color: var(--neon-cyan) !important;
+    text-shadow: 0 0 5px var(--neon-cyan);
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+.btn-success:hover, .formbutton-success:hover {
+    background: var(--neon-cyan) !important;
+    color: #000 !important;
+    box-shadow: 0 0 20px var(--neon-cyan);
+}
+
+.btn-danger, .formbutton-danger, #logout-button {
+    background: transparent !important;
+    border: 1px solid var(--neon-magenta) !important;
+    color: var(--neon-magenta) !important;
+    text-shadow: 0 0 5px var(--neon-magenta);
+    box-shadow: 0 0 10px rgba(255, 0, 255, 0.2);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-danger:hover, .formbutton-danger:hover, #logout-button:hover {
+    background: var(--neon-magenta) !important;
+    color: #000 !important;
+    box-shadow: 0 0 20px var(--neon-magenta);
+}
+
+/* Navigation */
+#main-navigation {
+    margin-top: 20px;
+    margin-bottom: 20px;
+    background: transparent !important;
+}
+
+#main-navigation a {
+    background: var(--glass-bg) !important;
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    margin: 0 5px;
+    border-radius: 12px !important;
+    color: var(--text-dim) !important;
+    padding: 15px !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+#main-navigation a:first-child { margin-left: 0; }
+#main-navigation a:last-child { margin-right: 0; }
+
+#main-navigation a:hover, #main-navigation a.active {
+    color: var(--neon-cyan) !important;
+    border-color: var(--neon-cyan) !important;
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+#main-navigation .icon {
+    font-size: 20px;
+    margin-bottom: 5px;
+    color: var(--text-dim);
+}
+
+#main-navigation a:hover .icon, #main-navigation a.active .icon {
+    color: var(--neon-cyan);
+    text-shadow: 0 0 10px var(--neon-cyan);
+}
+
+/* Sidebar Styling */
+#sidebar {
+    padding: 15px;
+    margin-right: 20px;
+    min-width: 240px;
+}
+
+#sidebar header {
+    background: transparent !important;
+    color: var(--neon-magenta) !important;
+    border-bottom: 1px solid rgba(255, 0, 255, 0.2) !important;
+    padding: 10px 0 !important;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+#sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+
+#sidebar li {
+    border: none !important;
+    margin-bottom: 2px;
+}
+
+#sidebar a {
+    display: block;
+    padding: 10px 15px;
+    border-radius: 8px;
+    color: var(--text-color) !important;
+    transition: all 0.2s ease;
+}
+
+#sidebar a:hover {
+    background: rgba(255, 0, 255, 0.1) !important;
+    color: var(--neon-magenta) !important;
+    padding-left: 20px;
+}
+
+/* Content Area */
+#content {
+    background: transparent !important;
+    padding: 0 !important;
+}
+
+#pageContent {
+    background: transparent !important;
+}
+
+.panel-heading {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+    color: var(--neon-cyan) !important;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+/* Bento Grid Modules */
+.dashlet-box, .panel {
+    margin-bottom: 25px !important;
+    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Notifications */
+.notification {
+    background: var(--neon-magenta) !important;
+    box-shadow: 0 0 15px var(--neon-magenta);
+}
+
+/* Badges */
+.badge {
+    background: var(--neon-cyan) !important;
+    color: #000 !important;
+    font-weight: 700;
+}
+
+/* Custom Checkboxes and Radios */
+input[type="checkbox"], input[type="radio"] {
+    accent-color: var(--neon-cyan);
+}
+
+/* Data Tables Enhancements */
+.table-striped > tbody > tr:nth-of-type(odd) {
+    background-color: rgba(255, 255, 255, 0.02) !important;
+}
+
+/* Fix for inner wrapper width */
+#main-wrapper {
+    width: 98% !important;
+    max-width: 1600px !important;
+}
+
+/* Forms & Inputs */
+.form-control {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    color: #fff !important;
+    border-radius: 8px !important;
+}
+
+.form-control:focus {
+    border-color: var(--neon-cyan) !important;
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.3) !important;
+}
+
+/* Tables */
+.table {
+    color: var(--text-color) !important;
+}
+
+.table thead th {
+    border-bottom: 2px solid var(--neon-cyan) !important;
+    color: var(--neon-cyan);
+    text-transform: uppercase;
+    font-size: 0.8rem;
+}
+
+.table tbody tr:hover {
+    background: rgba(0, 255, 255, 0.05) !important;
+}
+
+/* Bento Grid adjustments for Dashboard */
+.dashlet-box {
+    margin-bottom: 20px;
+}
+
+/* Hide some default borders */
+#main-wrapper, #inner-wrapper, .page-header {
+    border: none !important;
+}
+
+.page-header {
+    color: var(--neon-cyan);
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-color);
+}
+::-webkit-scrollbar-thumb {
+    background: #1a0a2e;
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--neon-cyan);
+}
