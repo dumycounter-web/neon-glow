@@ -1,0 +1,127 @@
+/* Legal Pages Styling */
+.legal-section {
+    padding: 150px 2rem 100px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.legal-content {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-color);
+    padding: 4rem;
+    border-radius: 8px;
+    backdrop-filter: blur(20px);
+}
+
+.legal-content h1 {
+    color: var(--primary-cyan);
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    text-shadow: 0 0 15px var(--primary-cyan);
+}
+
+.legal-content h2 {
+    color: var(--primary-cyan);
+    font-size: 1.5rem;
+    margin-top: 3rem;
+    margin-bottom: 1.5rem;
+}
+
+.legal-content p, .legal-content li {
+    color: var(--text-secondary);
+    line-height: 1.8;
+    margin-bottom: 1.2rem;
+}
+
+.legal-content ul {
+    padding-left: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.legal-content li {
+    position: relative;
+    list-style: none;
+}
+
+.legal-content li::before {
+    content: '>';
+    position: absolute;
+    left: -1.5rem;
+    color: var(--primary-cyan);
+}
+
+.legal-warning {
+    color: #ff4444;
+    font-weight: 800;
+    text-transform: uppercase;
+    border: 1px solid #ff4444;
+    padding: 1rem;
+    border-radius: 4px;
+    background: rgba(255, 68, 68, 0.05);
+    margin-bottom: 3rem;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(255, 68, 68, 0.2);
+}
+
+.legal-block {
+    margin-bottom: 4rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.cyber-list {
+    margin-top: 1.5rem;
+}
+
+.cyber-list li {
+    padding: 1rem 1.5rem;
+    background: rgba(0, 255, 255, 0.03);
+    margin-bottom: 0.8rem;
+    border-left: 3px solid var(--primary-cyan);
+    transition: all 0.3s ease;
+}
+
+.cyber-list li:hover {
+    background: rgba(0, 255, 255, 0.08);
+    transform: translateX(10px);
+}
+
+.legal-separator {
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--primary-cyan), transparent);
+    margin: 5rem 0;
+    filter: drop-shadow(0 0 10px var(--primary-cyan));
+}
+
+.legal-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.legal-column h3 {
+    color: #fff;
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+}
+
+.cyber-list.small li {
+    padding: 0.8rem 1rem;
+    font-size: 0.9rem;
+}
+
+.legal-footer {
+    margin-top: 4rem;
+    font-style: italic;
+    color: var(--primary-cyan);
+    text-align: center;
+    opacity: 0.8;
+}
+
+@media (max-width: 992px) {
+    .legal-grid {
+        grid-template-columns: 1fr;
+    }
+}

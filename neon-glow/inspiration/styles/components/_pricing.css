@@ -1,0 +1,113 @@
+.pricing {
+    padding: 120px 2rem;
+}
+
+.pricing-container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.pricing-grid {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 3rem;
+    margin-top: 6rem;
+    align-items: center;
+}
+
+.pricing-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 3.5rem 2.5rem 3rem;
+    text-align: center;
+    position: relative;
+    transition: all 0.4s ease;
+    backdrop-filter: blur(10px);
+    border-radius: 4px;
+    width: 100%;
+    max-width: 400px; /* Latime fixa pentru aspect unitar */
+}
+
+.pricing-card.featured {
+    border: 2px solid var(--primary-cyan);
+    background: rgba(0, 255, 255, 0.08);
+    transform: scale(1.05);
+    box-shadow: 0 0 50px rgba(0, 255, 255, 0.2);
+    z-index: 10;
+    margin-top: 20px; /* Spatiu extra pentru badge-ul de sus */
+}
+
+.pricing-card.featured::before {
+    content: 'RECOMANDAT';
+    position: absolute;
+    top: -22px; /* Mutat mai sus sa nu calce pe text */
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--primary-cyan);
+    color: var(--darker-bg);
+    padding: 6px 30px;
+    font-size: 0.9rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+    box-shadow: 0 10px 20px rgba(0, 255, 255, 0.4);
+    white-space: nowrap;
+}
+
+.plan-name {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--primary-cyan);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 1.5rem;
+    text-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+}
+
+.plan-price {
+    font-size: 4rem;
+    font-weight: 900;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+    text-shadow: 0 0 20px var(--primary-cyan);
+}
+
+.plan-period {
+    color: var(--text-secondary);
+    margin-bottom: 3rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.plan-features {
+    list-style: none;
+    margin-bottom: 3rem;
+    text-align: left;
+}
+
+.plan-features li {
+    padding: 1rem 0;
+    color: var(--text-secondary);
+    position: relative;
+    padding-left: 2rem;
+    border-bottom: 1px solid rgba(0, 255, 255, 0.1);
+}
+
+.plan-features li::before {
+    content: '▶';
+    position: absolute;
+    left: 0;
+    color: var(--primary-cyan);
+    font-size: 0.8rem;
+}
+
+@media (max-width: 768px) {
+    .pricing-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .pricing-card.featured {
+        transform: none;
+    }
+}

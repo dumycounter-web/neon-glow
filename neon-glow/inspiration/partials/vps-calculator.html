@@ -1,0 +1,84 @@
+<!-- VPS Calculator Section -->
+<section class="vps-calculator fade-up" id="calculator">
+    <div class="features-container">
+        <div class="section-header">
+            <h2 class="section-title">Configureaza-ti propriul VPS</h2>
+            <p class="section-subtitle">Nu te limita la pachete standard. Ai control total pe hardware Dell Enterprise, fara compromisuri.</p>
+        </div>
+        
+        <div class="calc-container">
+            <!-- Left Side: Inputs -->
+            <div class="calc-inputs">
+                <div class="input-group">
+                    <div class="label-row">
+                        <label><svg viewBox="0 0 24 24" class="calc-icon"><path d="M4 4h16v16H4V4z M9 9h6v6H9V9z M15 2v2 M9 2v2 M15 20v2 M9 20v2 M20 15h2 M20 9h2 M2 15h2 M2 9h2"/></svg> vCPU Enterprise</label>
+                        <span class="calc-value" id="cpu-val">2 Core</span>
+                    </div>
+                    <input type="range" min="1" max="40" value="2" step="1" class="neon-slider" id="cpu-slider">
+                    <div class="slider-labels"><span>1 Core</span><span>40 Cores Max</span></div>
+                </div>
+
+                <div class="input-group">
+                    <div class="label-row">
+                        <label><svg viewBox="0 0 24 24" class="calc-icon"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg> Enterprise RAM</label>
+                        <span class="calc-value" id="ram-val">4 GB RAM</span>
+                    </div>
+                    <input type="range" min="1" max="256" value="4" step="1" class="neon-slider" id="ram-slider">
+                    <div class="slider-labels"><span>1 GB</span><span>256 GB ECC</span></div>
+                </div>
+
+                <div class="input-group">
+                    <div class="label-row">
+                        <label><svg viewBox="0 0 24 24" class="calc-icon"><path d="M22 12L12 2L2 12 M2 12h20 M2 17h20 M2 22h20"/></svg> NVMe Enterprise Storage</label>
+                        <span class="calc-value" id="disk-val">40 GB</span>
+                    </div>
+                    <input type="range" min="10" max="1000" value="40" step="10" class="neon-slider" id="disk-slider">
+                    <div class="slider-labels"><span>10 GB</span><span>1 TB NVMe</span></div>
+                </div>
+
+                <div class="row-inputs">
+                    <div class="input-group">
+                        <label>Sistem de Operare</label>
+                        <select class="neon-select" id="os-select">
+                            <option value="0">Ubuntu 22.04 LTS</option>
+                            <option value="0">Debian 12</option>
+                            <option value="0">CentOS Stream 9</option>
+                            <option value="5">Windows Server (+€5)</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Backup Zilnic (Dell)</label>
+                        <div class="toggle-wrapper">
+                            <span>Inactiv</span>
+                            <label class="switch">
+                                <input type="checkbox" id="backup-toggle">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <span>Activ (+20%)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Summary -->
+            <div class="calc-summary">
+                <div class="summary-card">
+                    <div class="summary-header">REZUMAT CONFIGURAȚIE</div>
+                    <div class="summary-specs">
+                        <div class="spec-item"><span>Dell PowerEdge</span><span class="dot-line"></span><span>Enterprise</span></div>
+                        <div class="spec-item"><span>Virtualizare</span><span class="dot-line"></span><span>XCP-ng</span></div>
+                        <div class="spec-item"><span>Conexiune</span><span class="dot-line"></span><span>10Gbps Fibra</span></div>
+                        <div class="spec-item"><span>Energie</span><span class="dot-line"></span><span>100% Verde</span></div>
+                    </div>
+                    <div class="price-display">
+                        <span class="currency">€</span>
+                        <span class="amount" id="total-price">5.99</span>
+                        <span class="period">/ lună</span>
+                    </div>
+                    <a href="https://boxserver.ro/client/submitticket.php" class="cyber-button full-width">LANSEAZĂ SERVERUL</a>
+                    <p class="activation-hint">Activare instantanee după plată</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,287 @@
+/* Network Status Styles - Command Center LUX */
+.network-status {
+    padding: 100px 2rem;
+    background: rgba(0, 255, 255, 0.02);
+}
+
+.network-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 4rem;
+    max-width: 1400px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.status-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 2rem;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    width: 100%;
+    max-width: 380px;
+    flex-grow: 0;
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.status-card.high-impact {
+    border: 1px solid var(--primary-cyan);
+    background: rgba(0, 255, 255, 0.05);
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.1);
+}
+
+.status-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary-cyan);
+    box-shadow: 0 10px 30px rgba(0, 255, 255, 0.1);
+}
+
+/* Scanning Line Effect */
+.status-card::after {
+    content: '';
+    position: absolute;
+    top: -100%;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, transparent, rgba(0, 255, 255, 0.05), transparent);
+    animation: scanMove 4s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes scanMove {
+    0% { top: -100%; }
+    100% { top: 100%; }
+}
+
+.status-card.high-impact::before {
+    content: 'CRITICAL SYSTEM';
+    position: absolute;
+    top: 5px;
+    right: 10px;
+    font-size: 0.6rem;
+    font-weight: 900;
+    color: var(--primary-cyan);
+    opacity: 0.5;
+    letter-spacing: 1px;
+}
+
+.status-ok {
+    color: #00ff00;
+    font-weight: 800;
+    text-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
+}
+
+.status-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.location {
+    font-weight: 800;
+    color: var(--primary-cyan);
+    font-size: 1rem;
+    letter-spacing: 1px;
+}
+
+.status-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.status-dot.online {
+    background: #00ff00;
+    box-shadow: 0 0 10px #00ff00;
+}
+
+.status-dot.active-pulse {
+    background: #00ffff;
+    animation: dotPulse 1.5s infinite;
+}
+
+@keyframes dotPulse {
+    0% { box-shadow: 0 0 0 0 rgba(0, 255, 255, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(0, 255, 255, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(0, 255, 255, 0); }
+}
+
+.metric {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+
+.metric .label { color: var(--text-secondary); }
+.metric .value { color: #fff; font-weight: 700; }
+
+.status-footer {
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color);
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--primary-cyan);
+    text-align: center;
+}
+
+/* Comparator Styles */
+.comparator {
+    padding: 100px 2rem;
+}
+
+.compare-wrapper {
+    margin-top: 4rem;
+    overflow-x: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+}
+
+.compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+.compare-table th, .compare-table td {
+    padding: 1.5rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.compare-table th {
+    background: rgba(0, 255, 255, 0.05);
+    color: var(--primary-cyan);
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+.compare-table .us {
+    color: var(--primary-cyan);
+    font-weight: 800;
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+}
+
+.compare-table .them {
+    color: var(--text-secondary);
+    opacity: 0.7;
+}
+
+.compare-table tr:hover {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+/* Micro-interactions */
+.btn-primary:active, .btn-secondary:active, .cyber-button:active {
+    transform: scale(0.95);
+}
+
+.gallery-item:active {
+    transform: scale(0.98);
+}
+
+/* Forum Promo Styles */
+.forum-promo {
+    padding: 100px 2rem;
+}
+
+.community-card {
+    background: linear-gradient(135deg, rgba(0, 255, 255, 0.05) 0%, rgba(0, 0, 0, 0.4) 100%);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 4rem;
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 4rem;
+    align-items: center;
+    backdrop-filter: blur(10px);
+}
+
+.community-content h2 {
+    text-align: left;
+    margin-bottom: 1.5rem;
+}
+
+.community-content p {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+    max-width: 800px;
+}
+
+.community-stats {
+    display: flex;
+    gap: 3rem;
+    margin-bottom: 3rem;
+}
+
+.c-stat {
+    display: flex;
+    flex-direction: column;
+}
+
+.c-stat span {
+    font-weight: 800;
+    color: var(--primary-cyan);
+    font-size: 1.2rem;
+}
+
+.c-stat label {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.forum-icon-large {
+    width: 100%;
+    height: auto;
+    stroke: var(--primary-cyan);
+    fill: none;
+    stroke-width: 1;
+    opacity: 0.3;
+    filter: drop-shadow(0 0 20px var(--primary-cyan));
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 992px) {
+    .community-card {
+        grid-template-columns: 1fr;
+        padding: 3rem 2rem;
+        text-align: center;
+    }
+    .community-content h2 { text-align: center; }
+    .community-stats { justify-content: center; gap: 1.5rem; }
+    .community-visual { display: none; }
+}
+
+@media (max-width: 768px) {
+    .compare-wrapper {
+        margin-left: -1rem;
+        margin-right: -1rem;
+        border-radius: 0;
+    }
+    
+    .compare-table th, .compare-table td {
+        padding: 1rem;
+        font-size: 0.8rem;
+    }
+    
+    .status-card {
+        padding: 1.5rem;
+        max-width: 100%;
+    }
+}

@@ -1,0 +1,38 @@
+<!-- Contact Section -->
+<section class="contact fade-up" id="contact">
+    <div class="contact-container">
+        <div class="section-header">
+            <h2 class="section-title">Departament Suport</h2>
+            <p class="section-subtitle">Suntem aici pentru a raspunde oricarei intrebari tehnice sau comerciale</p>
+        </div>
+        
+        <div class="contact-form-wrapper">
+            <form id="contactForm" class="contact-form">
+                <div class="form-group">
+                    <label for="name">Nume Complet</label>
+                    <input type="text" id="name" name="nume" placeholder="Introdu numele tau" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Adresa Email</label>
+                    <input type="email" id="email" name="email" placeholder="email@exemplu.ro" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Mesajul Tau</label>
+                    <textarea id="message" name="mesaj" rows="5" placeholder="Cum te putem ajuta?" required></textarea>
+                </div>
+                
+                <!-- Google reCAPTCHA v2 (Basic) -->
+                <div class="form-group">
+                    <div class="g-recaptcha" data-sitekey="6LfjDYYqAAAAABsW9kcmQRy17l-YhtwgBwVx9ktj" id="recaptcha" data-theme="dark"></div>
+                </div>
+
+                <button type="submit" class="btn-primary btn-submit">Trimite Mesajul</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- reCAPTCHA Script -->
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>

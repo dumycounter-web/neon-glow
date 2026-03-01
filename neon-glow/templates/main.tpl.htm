@@ -35,6 +35,58 @@
 </head>
 
 <body>
+  <div class='cyber-bg'>
+    <div class='cyber-gradient'></div>
+    <div class='matrix-rain' id='matrixRain'></div>
+    <div class='particles' id='particlesContainer'></div>
+    <div class='data-streams' id='dataStreams'></div>
+    <div class='orb orb1'></div>
+    <div class='orb orb2'></div>
+    <div class='orb orb3'></div>
+    <div class='grid-overlay'>
+      <div class='grid-lines'></div>
+      <div class='grid-glow'></div>
+    </div>
+    <div class='scanlines'></div>
+    <div class='noise-overlay'></div>
+  </div>
+
+  <script>
+    function initBoxServerEffects() {
+        const matrixRain = document.getElementById('matrixRain');
+        if (matrixRain) {
+            const characters = '01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホ마미무メモヤユヨラリルレロワヲン';
+            const columns = Math.floor(window.innerWidth / 25);
+            for (let i = 0; i < columns; i++) {
+                const column = document.createElement('div');
+                column.className = 'matrix-column';
+                column.style.left = (i * 25) + 'px';
+                column.style.animationDuration = (Math.random() * 5 + 10) + 's';
+                column.style.animationDelay = (Math.random() * 5) + 's';
+                let text = '';
+                const charCount = Math.floor(Math.random() * 15 + 5);
+                for (let j = 0; j < charCount; j++) {
+                    text += characters[Math.floor(Math.random() * characters.length)] + ' ';
+                }
+                column.textContent = text;
+                matrixRain.appendChild(column);
+            }
+        }
+        const particlesContainer = document.getElementById('particlesContainer');
+        if (particlesContainer) {
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = (Math.random() * 100) + '%';
+                particle.style.animationDelay = (Math.random() * 20) + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 20) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+    }
+    window.addEventListener('load', initBoxServerEffects);
+  </script>
+
   <!-- off canvas -->
   <nav class='pushy pushy-left'></nav>
   <div class='site-overlay'></div>

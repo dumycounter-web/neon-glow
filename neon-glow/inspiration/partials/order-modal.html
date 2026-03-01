@@ -1,0 +1,49 @@
+<!-- Order Activation Modal -->
+<div id="orderModal" class="modal-overlay">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Activare Serviciu</h3>
+            <button id="closeModal" class="close-btn">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div id="serviceSummary" class="service-summary">
+                <!-- Data will be injected here -->
+            </div>
+            <form id="orderForm" class="order-form">
+                <input type="hidden" id="selectedService" name="service_name">
+                <input type="hidden" id="servicePrice" name="service_price">
+                <input type="hidden" id="serviceDetails" name="service_details">
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="orderName">Nume</label>
+                        <input type="text" id="orderName" name="nume" placeholder="Numele tau" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="orderSurname">Prenume</label>
+                        <input type="text" id="orderSurname" name="prenume" placeholder="Prenumele tau" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="orderEmail">Email</label>
+                        <input type="email" id="orderEmail" name="email" placeholder="email@exemplu.ro" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="orderPhone">Telefon</label>
+                        <input type="tel" id="orderPhone" name="telefon" placeholder="07xxxxxxxx" required>
+                    </div>
+                </div>
+
+                <!-- Google reCAPTCHA v2 (Basic) for Order -->
+                <div class="form-group captcha-group">
+                    <div class="g-recaptcha" data-sitekey="6LfjDYYqAAAAABsW9kcmQRy17l-YhtwgBwVx9ktj" id="order-recaptcha" data-theme="dark"></div>
+                </div>
+
+                <button type="submit" id="submitOrder" class="btn-primary btn-full">Trimite Cererea de Activare</button>
+                <p class="modal-hint">Vei fi contactat in cel mai scurt timp pentru detalii de plata si activare.</p>
+            </form>
+        </div>
+    </div>
+</div>
