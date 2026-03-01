@@ -2,141 +2,168 @@
 
 :root {
     --bg-color: #050208;
-    --glass-bg: rgba(15, 5, 26, 0.75);
+    --glass-bg: rgba(15, 5, 26, 0.7);
     --neon-cyan: #00ffff;
     --neon-magenta: #ff00ff;
     --text-color: rgba(255, 255, 255, 0.9);
     --text-dim: rgba(255, 255, 255, 0.5);
     --font-main: 'JetBrains Mono', monospace;
-    --glass-border: rgba(0, 255, 255, 0.15);
+    --glass-border: rgba(0, 255, 255, 0.1);
+    /* Exact BoxServer Bevel Clips */
     --clip-path: polygon(15px 0%, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);
-    --clip-path-small: polygon(8px 0%, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+    --clip-path-btn: polygon(10px 0%, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
 }
 
 body {
-    background-color: var(--bg-color) !important;
-    background-image: radial-gradient(circle at top center, #0f051a 0%, #050208 100%) !important;
+    background: linear-gradient(-45deg, #050208, #0f051a, #1a0a2e, #050208) !important;
+    background-size: 400% 400% !important;
+    animation: gradientBG 15s ease infinite !important;
     color: var(--text-color) !important;
     font-family: var(--font-main) !important;
+    min-height: 100vh;
 }
 
-/* BOXSERVER BEVELED PANELS (Colturi Tesite) */
+/* BOXSERVER PANELS - CLEAN & BEVELED */
 #sidebar, .modal-content, .panel, .well, .alert-notification, .table-container, .dashlet-box {
     background: var(--glass-bg) !important;
-    backdrop-filter: blur(15px) saturate(180%);
-    -webkit-backdrop-filter: blur(15px) saturate(180%);
-    border: none !important; /* Eliminam bordura standard */
+    backdrop-filter: blur(15px) saturate(160%);
+    -webkit-backdrop-filter: blur(15px) saturate(160%);
+    border: none !important;
     clip-path: var(--clip-path);
     -webkit-clip-path: var(--clip-path);
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.9) !important;
-    margin-bottom: 25px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.8) !important;
+    margin-bottom: 30px;
     position: relative;
+    padding: 2px; /* Border simulation space */
 }
 
-/* Simulated Border for Beveled Corners (using pseudo-element) */
-#sidebar::before, .panel::before, .dashlet-box::before {
-    content: "";
-    position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
-    clip-path: var(--clip-path);
-    -webkit-clip-path: var(--clip-path);
-    background: var(--glass-border);
-    padding: 1px; /* Latimea bordurii */
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
-}
-
-/* NAVIGATION (Beveled Menus) */
+/* NAVIGATION FIX - Centered & Safe Clip */
 #main-navigation {
     margin: 30px 0;
     display: flex;
-    gap: 8px;
+    justify-content: center;
+    gap: 12px;
 }
 
 #main-navigation a {
     background: rgba(255, 255, 255, 0.03) !important;
-    clip-path: var(--clip-path-small);
-    -webkit-clip-path: var(--clip-path-small);
+    clip-path: var(--clip-path-btn);
+    -webkit-clip-path: var(--clip-path-btn);
     color: var(--text-dim) !important;
-    padding: 15px 20px !important;
-    transition: all 0.3s ease !important;
+    padding: 20px 25px !important; /* Increased padding for safety */
+    min-height: 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1) !important;
     border: none !important;
     flex: 1;
-    text-align: center;
+    max-width: 180px;
 }
 
 #main-navigation a.active, #main-navigation a:hover {
-    color: var(--neon-cyan) !important;
+    color: #fff !important;
     background: rgba(0, 255, 255, 0.08) !important;
-    text-shadow: 0 0 8px rgba(0, 255, 255, 0.5);
-    box-shadow: inset 0 0 15px rgba(0, 255, 255, 0.1);
+    text-shadow: 0 0 12px var(--neon-cyan);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 255, 255, 0.1);
 }
 
-/* TABLES (No Outer Border LUX) */
-.table-container, .table-responsive {
+#main-navigation a.active {
+    background: rgba(0, 255, 255, 0.12) !important;
+}
+
+/* TABLES - DARK STEALTH (No Light Borders) */
+.table, .table-container, .table-responsive {
     border: none !important;
     background: transparent !important;
-    box-shadow: none !important;
-}
-
-.table {
-    border: none !important;
 }
 
 .table thead th {
     border: none !important;
     border-bottom: 2px solid var(--neon-cyan) !important;
     color: var(--neon-cyan) !important;
-    background: rgba(0, 255, 255, 0.02);
+    background: rgba(0, 255, 255, 0.03) !important;
+    padding: 15px !important;
     text-transform: uppercase;
-    font-size: 0.85rem;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
 }
 
 .table tbody td {
     border: none !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.03) !important;
-    padding: 12px 15px !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03) !important; /* Extremely subtle dark border */
+    padding: 15px !important;
+    color: var(--text-color) !important;
 }
 
 .table tr:hover td {
-    background: rgba(255, 255, 255, 0.02) !important;
-    color: #fff !important;
+    background: rgba(0, 255, 255, 0.03) !important;
+    color: var(--neon-cyan) !important;
 }
 
-/* BUTTONS BEVELED */
+/* BUTTONS BOXSERVER STYLE */
 .btn-success, .formbutton-success {
     background: var(--neon-cyan) !important;
-    clip-path: var(--clip-path-small);
-    -webkit-clip-path: var(--clip-path-small);
+    clip-path: var(--clip-path-btn);
+    -webkit-clip-path: var(--clip-path-btn);
     color: #050208 !important;
     font-weight: 700 !important;
     border: none !important;
-    text-transform: uppercase;
-    box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+    padding: 12px 25px !important;
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.4);
 }
 
 .btn-danger, .formbutton-danger, #logout-button {
-    background: rgba(255, 0, 255, 0.1) !important;
-    clip-path: var(--clip-path-small);
-    -webkit-clip-path: var(--clip-path-small);
+    background: transparent !important;
     border: 1px solid var(--neon-magenta) !important;
+    clip-path: var(--clip-path-btn);
+    -webkit-clip-path: var(--clip-path-btn);
     color: var(--neon-magenta) !important;
+    transition: all 0.3s ease;
 }
 
-/* SIDEBAR LUX */
+.btn-danger:hover, .formbutton-danger:hover, #logout-button:hover {
+    background: rgba(255, 0, 255, 0.1) !important;
+    box-shadow: 0 0 20px rgba(255, 0, 255, 0.3);
+}
+
+/* SIDEBAR REFINEMENT */
 #sidebar header {
     background: transparent !important;
-    border-bottom: 1px solid rgba(255, 0, 255, 0.1) !important;
     color: var(--neon-magenta) !important;
-    text-transform: uppercase;
+    border-bottom: 1px solid rgba(255, 0, 255, 0.2) !important;
+    padding: 10px 0 !important;
+    font-size: 0.8rem;
 }
 
 #sidebar a {
-    clip-path: var(--clip-path-small);
-    -webkit-clip-path: var(--clip-path-small);
-    margin-bottom: 2px;
+    clip-path: var(--clip-path-btn);
+    -webkit-clip-path: var(--clip-path-btn);
+    margin: 4px 0;
+    transition: padding 0.3s ease;
+}
+
+#sidebar a:hover {
+    padding-left: 25px !important;
+    background: rgba(255, 255, 255, 0.05) !important;
+}
+
+/* INPUTS */
+.form-control {
+    background: rgba(0, 0, 0, 0.4) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 0px !important;
+    clip-path: var(--clip-path-btn);
+    -webkit-clip-path: var(--clip-path-btn);
+    color: #fff !important;
 }
 
 /* CLEANUP */
@@ -144,10 +171,21 @@ body {
     border: none !important;
 }
 
-.form-control {
-    background: rgba(255, 255, 255, 0.02) !important;
-    border: 1px solid rgba(255, 255, 255, 0.1) !important;
-    clip-path: var(--clip-path-small);
-    -webkit-clip-path: var(--clip-path-small);
-    color: #fff !important;
+.page-header {
+    color: #fff;
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar {
+    width: 4px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(0, 255, 255, 0.2);
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--neon-cyan);
 }
